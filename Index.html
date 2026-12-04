@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPEED MOTORS | Tienda de Motos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+/* ENCABEZADO */
+header {
+    background: #080808;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e63939;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #e63939;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #e63939;
+}
+
+/* PORTADA */
+.hero {
+    min-height: 450px;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.3)),
+    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1400")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #e63939;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e63939;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #b91c1c;
+}
+
+/* TITULOS */
+.titulo {
+    text-align: center;
+    padding: 50px 15px 30px;
+}
+
+.titulo h2 {
+    font-size: 32px;
+}
+
+.titulo span {
+    color: #e63939;
+}
+
+/* PRODUCTOS */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 20px 7% 60px;
+}
+
+.producto {
+    background: #1c1c1c;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+    border: 1px solid #333;
+}
+
+.producto:hover {
+    transform: translateY(-8px);
+    border-color: #e63939;
+}
+
+.producto img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.info {
+    padding: 20px;
+}
+
+.info h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.info p {
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.precio {
+    color: #e63939;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* NOSOTROS */
+.nosotros {
+    background: #1c1c1c;
+    padding: 55px 10%;
+    text-align: center;
+}
+
+.nosotros p {
+    color: #ccc;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+/* CONTACTO */
+.contacto {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.contacto p {
+    margin: 15px;
+    color: #ccc;
+}
+
+/* PIE DE PAGINA */
+footer {
+    background: #080808;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    border-top: 2px solid #e63939;
+}
+
+/* RESPONSIVE */
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 8px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+    <div class="logo">SPEED MOTORS</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Motos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#productos">🛒 Carrito (<span id="contador">0</span>)</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+    <div>
+        <h1>VIVE LA <span>VELOCIDAD</span></h1>
+        <p>Encuentra las mejores motos deportivas del mercado.</p>
+        <a href="#productos" class="btn">VER MOTOS</a>
+    </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+    <div class="titulo">
+        <h2>NUESTRAS <span>MOTOS</span></h2>
+        <p>Descubre nuestro catálogo de motos deportivas.</p>
+    </div>
+
+    <div class="productos">
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600" alt="Moto deportiva">
+            <div class="info">
+                <h3>Yamaha R1</h3>
+                <p>Motor 1000cc - Diseño deportivo</p>
+                <div class="precio">$85.000.000</div>
+                <button class="btn" onclick="agregar()">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600" alt="Moto deportiva">
+            <div class="info">
+                <h3>Kawasaki Ninja</h3>
+                <p>Motor deportivo - Alto rendimiento</p>
+                <div class="precio">$72.000.000</div>
+                <button class="btn" onclick="agregar()">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600" alt="Moto deportiva">
+            <div class="info">
+                <h3>BMW S1000RR</h3>
+                <p>Motor 1000cc - Tecnología avanzada</p>
+                <div class="precio">$110.000.000</div>
+                <button class="btn" onclick="agregar()">Agregar al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=600" alt="Moto deportiva">
+            <div class="info">
+                <h3>Ducati Panigale</h3>
+                <p>Diseño italiano - Gran potencia</p>
+                <div class="precio">$125.000.000</div>
+                <button class="btn" onclick="agregar()">Agregar al carrito</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="nosotros" id="nosotros">
+    <div class="titulo">
+        <h2>SOBRE <span>NOSOTROS</span></h2>
+    </div>
+
+    <p>
+        En SPEED MOTORS somos una tienda virtual dedicada
+        a la venta de motos deportivas. Nuestro objetivo
+        es ofrecer diferentes modelos, diseños y opciones
+        para los amantes de la velocidad. Queremos brindar
+        calidad, confianza y una excelente experiencia
+        a nuestros clientes.
+    </p>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+    <div class="titulo">
+        <h2>CONTÁCT<span>ANOS</span></h2>
+    </div>
+
+    <p>📍 Ibagué, Tolima - Colombia</p>
+    <p>📞 Teléfono: 300 000 0000</p>
+    <p>✉️ Correo: speedmotors@gmail.com</p>
+    <p>Horario: Lunes a sábado</p>
+</section>
+
+<!-- PIE DE PAGINA -->
+<footer>
+    <p>© 2026 SPEED MOTORS - Todos los derechos reservados.</p>
+</footer>
+
+<script>
+let carrito = 0;
+
+function agregar() {
+    carrito++;
+    document.getElementById("contador").textContent = carrito;
+    alert("¡Moto agregada al carrito!");
+}
+</script>
+
+</body>
+</html>
